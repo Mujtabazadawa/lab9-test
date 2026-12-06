@@ -1,0 +1,719 @@
+    1      branches:
+    2        - main
+    3  jobs:
+    4    lab9-basic-tests:
+    5      runs-on: ubuntu-latest
+    6      steps:
+    7        - name: Check out repository
+    8          uses: actions/checkout@v4
+    9        - name: Make script executable
+   10          run: chmod +x ./validate-data.sh
+   11        - name: Run and verify output
+   12          run: |
+   13            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "0831122334")
+   14            echo "Script output was: $OUTPUT"
+   15            if [ "$OUTPUT" == "PASS" ]; then
+   16              echo "Test Passed!"
+   17            else
+   18              echo "Test Failed"
+   19              exit 1
+   20            fi
+   21            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "08311223344")
+   22            echo "Script output was: $OUTPUT"
+   23            if [ "$OUTPUT" == "FAIL" ]; then
+   24              echo "Test Passed!"
+   25            else
+   26              echo "Test Failed"
+   27              exit 2
+   28            fi
+   29            OUTPUT=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
+   30            echo "Script output was: $OUTPUT"
+   31            if [ "$OUTPUT" == "FAIL" ]; then
+   32              echo "Test Passed!"
+   33            else
+   34              echo "Test Failed"
+   35              exit 3
+   36            fi
+   37  EOF
+   38  head -3 .github/workflows/basictests.yml
+   39  git add .
+   40  git commit -m "v1"
+   41  git push -u origin main
+   42  git branch test
+   43  git switch test
+   44  cat > validate-data.sh <<'EOF'
+   45  #!/bin/bash
+   46  if [ ${#1} -le 15 ] && [ ${#2} -le 10 ]; then
+   47      echo PASS
+   48  else
+   49      echo FAIL
+   50  fi
+   51  EOF
+   52  chmod +x validate-data.sh
+   53  cat validate-data.sh
+   54  cat > validate-data.sh <<'EOF'
+   55  #!/bin/bash
+   56  if [ ${#1} -le 20 ] && [ ${#2} -le 10 ]; then
+   57      echo PASS
+   58  else
+   59      echo FAIL
+   60  fi
+   61  EOF
+   62  git add .
+   63  git commit -m "v2"
+   64  git push -u origin test
+   65  cat > .github/workflows/basictests.yml <<'EOF'
+   66  name: Test Bash Script
+   67  on:
+   68    push:
+   69      branches:
+   70        - main
+   71        - test
+   72  jobs:
+   73    lab9-basic-tests:
+   74      runs-on: ubuntu-latest
+   75      steps:
+   76        - name: Check out repository
+   77          uses: actions/checkout@v4
+   78        - name: Make script executable
+   79          run: chmod +x ./validate-data.sh
+   80        - name: Run and verify output
+   81          run: |
+   82            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "0831122334")
+   83            echo "Script output was: $OUTPUT"
+   84            if [ "$OUTPUT" == "PASS" ]; then
+   85              echo "Test Passed!"
+   86            else
+   87              echo "Test Failed"
+   88              exit 1
+   89            fi
+   90            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "08311223344")
+   91            echo "Script output was: $OUTPUT"
+   92            if [ "$OUTPUT" == "FAIL" ]; then
+   93              echo "Test Passed!"
+   94            else
+   95              echo "Test Failed"
+   96              exit 2
+   97            fi
+   98            OUTPUT=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
+   99            echo "Script output was: $OUTPUT"
+  100            if [ "$OUTPUT" == "FAIL" ]; then
+  101              echo "Test Passed!"
+  102            else
+  103              echo "Test Failed"
+  104              exit 3
+  105            fi
+  106  EOF
+  107  head -8 .github/workflows/basictests.yml
+  108  git add .
+  109  git commit -m "v2 fixed"
+  110  git push -u origin test
+  111  cat > .github/workflows/basictests.yml <<'EOF'
+  112  name: Test Bash Script
+  113  on:
+  114    push:
+  115      branches:
+  116        - main
+  117        - test
+  118  jobs:
+  119    lab9-basic-tests:
+  120      runs-on: ubuntu-latest
+  121      steps:
+  122        - name: Check out repository
+  123          uses: actions/checkout@v4
+  124        - name: Make script executable
+  125          run: chmod +x ./validate-data.sh
+  126        - name: Run and verify output
+  127          run: |
+  128            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "0831122334")
+  129            echo "Script output was: $OUTPUT"
+  130            if [ "$OUTPUT" == "PASS" ]; then
+  131              echo "Test Passed!"
+  132            else
+  133              echo "Test Failed"
+  134              exit 1
+  135            fi
+  136            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "08311223344")
+  137            echo "Script output was: $OUTPUT"
+  138            if [ "$OUTPUT" == "FAIL" ]; then
+  139              echo "Test Passed!"
+  140            else
+  141              echo "Test Failed"
+  142              exit 2
+  143            fi
+  144            OUTPUT=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
+  145            echo "Script output was: $OUTPUT"
+  146            if [ "$OUTPUT" == "PASS" ]; then
+  147              echo "Test Passed!"
+  148            else
+  149              echo "Test Failed"
+  150              exit 3
+  151            fi
+  152  EOF
+  153  grep '== "' .github/workflows/basictests.yml
+  154  git add .
+  155  git commit -m "v3"
+  156  git push -u origin test
+  157  git switch main
+  158  git merge test
+  159  git add . 
+  160  git commit -m "merge"
+  161  git push -u origin main
+  162  git branch
+  163  git merge test
+  164  git branch -d test
+  165  git push origin --delete test
+  166  git push 
+  167  git clone git@github.com:Mujtabazadawa/lab99.git
+  168  cat > validate-data.sh << 'EOF'
+  169  #!/bin/bash
+  170  if [ ${#1} -le 15 ] && [ ${#2} -le 10 ]; then
+  171      echo PASS
+  172  else
+  173      echo FAIL
+  174  fi
+  175  EOF
+  176  cat validate-data.sh
+  177  chmod +x validate-data.sh
+  178  cat validate-data.sh
+  179  mkdir -p .github/workflows 
+  180  pwd
+  181  ls
+  182  cd lab99
+  183  cat > validate-data.sh << 'EOF'
+  184  #!/bin/bash
+  185  if [ ${#1} -le 15 ] && [ ${#2} -le 10 ]; then
+  186      echo PASS
+  187  else
+  188      echo FAIL
+  189  fi
+  190  EOF
+  191  chmod +x validate-data.sh
+  192  ls
+  193  mkdir .github/workflows
+  194  mkdir -p .github/workflows
+  195  cat > .github/workflows/basictests.yml << 'EOF'
+  196  cat > .github/workflows/basictests.yml <<'EOF'
+  197  name: Test Bash Script
+  198  on:
+  199    push:
+  200      branches:
+  201        - main
+  202  jobs:
+  203    lab9-basic-tests:
+  204      runs-on: ubuntu-latest
+  205      steps:
+  206        - name: Check out repository
+  207          uses: actions/checkout@v4
+  208        - name: Make script executable
+  209          run: chmod +x ./validate-data.sh
+  210        - name: Run and verify output
+  211          run: |
+  212            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "0831122334")
+  213            echo "Script output was: $OUTPUT"
+  214            if [ "$OUTPUT" == "PASS" ]; then
+  215              echo "Test Passed!"
+  216            else
+  217              echo "Test Failed"
+  218              exit 1
+  219            fi
+  220            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "08311223344")
+  221            echo "Script output was: $OUTPUT"
+  222            if [ "$OUTPUT" == "FAIL" ]; then
+  223              echo "Test Passed!"
+  224            else
+  225              echo "Test Failed"
+  226              exit 2
+  227            fi
+  228            OUTPUT=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
+  229            echo "Script output was: $OUTPUT"
+  230            if [ "$OUTPUT" == "FAIL" ]; then
+  231              echo "Test Passed!"
+  232            else
+  233              echo "Test Failed"
+  234              exit 3
+  235            fi
+  236  EOF
+  237  head -3 .github/workflows/basictests.yml
+  238  cat basictests.yml
+  239  ls
+  240  ls -a
+  241  cat .github/workflows/ basictests.yml
+  242  cat .github/workflows/basictests.yml
+  243  git add .
+  244  git commit -m "adding tests and validate"
+  245  git push -u origin main
+  246  git branch test
+  247  git switch test
+  248  git branch
+  249  cat > validate-data.sh << 'EOF'
+  250  #!/bin/bash
+  251  if [ ${#1} -le 20 ] && [ ${#2} -le 10 ]; then
+  252      echo PASS
+  253  else
+  254      echo FAIL
+  255  fi
+  256  EOF
+  257  git add .
+  258  git push -u origin test
+  259  clear
+  260  cat > .github/workflows/basictests << 'EOF'
+  261  name: Test Bash Script
+  262  on:
+  263    push:
+  264      branches:
+  265        - main
+  266  jobs:
+  267    lab9-basic-tests:
+  268      runs-on: ubuntu-latest
+  269      steps:
+  270        - name: Check out repository
+  271          uses: actions/checkout@v4
+  272        - name: Make script executable
+  273          run: chmod +x ./validate-data.sh
+  274        - name: Run and verify output
+  275          run: |
+  276            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "0831122334")
+  277              echo "Test Passed!"
+  278            else
+  279              echo "Test Failed"
+  280              exit 1
+  281            fi
+  282            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "08311223344")
+  283            echo "Script output was: $OUTPUT"
+  284            if [ "$OUTPUT" == "FAIL" ]; then
+  285              echo "Test Passed!"
+  286            else
+  287              echo "Test Failed"
+  288              exit 2
+  289            fi
+  290            OUTPUT=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
+  291            echo "Script output was: $OUTPUT"
+  292            if [ "$OUTPUT" == "FAIL" ]; then
+  293  EOF       fiexit 3Test Failed""
+  294  cat .github/workflows/basictests.yml
+  295  cat > .github/workflows/basictests.yml << 'EOF'
+  296  name: Test Bash Script
+  297  on:
+  298    push:
+  299      branches:
+  300        - main
+  301        - test
+  302  jobs:
+  303    lab9-basic-tests:
+  304      runs-on: ubuntu-latest
+  305      steps:
+  306        - name: Check out repository
+  307          uses: actions/checkout@v4
+  308        - name: Make script executable
+  309          run: chmod +x ./validate-data.sh
+  310        - name: Run and verify output
+  311          run: |
+  312            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "0831122334")
+  313            echo "Script output was: $OUTPUT"
+  314            if [ "$OUTPUT" == "PASS" ]; then
+  315              echo "Test Passed!"
+  316            else
+  317              echo "Test Failed"
+  318              exit 1
+  319            fi
+  320            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "08311223344")
+  321            echo "Script output was: $OUTPUT"
+  322            if [ "$OUTPUT" == "FAIL" ]; then
+  323              echo "Test Passed!"
+  324            else
+  325              echo "Test Failed"
+  326              exit 2
+  327            fi
+  328            OUTPUT=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
+  329            echo "Script output was: $OUTPUT"
+  330            if [ "$OUTPUT" == "FAIL" ]; then
+  331              echo "Test Passed!"
+  332            else
+  333              echo "Test Failed"
+  334              exit 3
+  335            fi
+  336  EOF
+  337  cat .github/workflows/basictests
+  338  cat .github/workflows/basictests.yml
+  339  git add . 
+  340  git commit -m "v2"
+  341  git push -u origin test
+  342  cat > .github/workflows/basictests.yml << 'EOF'
+  343  name: Test Bash Script
+  344  on:
+  345    push:
+  346      branches:
+  347        - main
+  348        - test
+  349  jobs:
+  350    lab9-basic-tests:
+  351      runs-on: ubuntu-latest
+  352      steps:
+  353        - name: Check out repository
+  354          uses: actions/checkout@v4
+  355        - name: Make script executable
+  356          run: chmod +x ./validate-data.sh
+  357        - name: Run and verify output
+  358          run: |
+  359            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "0831122334")
+  360            echo "Script output was: $OUTPUT"
+  361            if [ "$OUTPUT" == "PASS" ]; then
+  362              echo "Test Passed!"
+  363            else
+  364              echo "Test Failed"
+  365              exit 1
+  366            fi
+  367            OUTPUT=$(bash validate-data.sh "pearse mccarthy" "08311223344")
+  368            echo "Script output was: $OUTPUT"
+  369            if [ "$OUTPUT" == "FAIL" ]; then
+  370              echo "Test Passed!"
+  371            else
+  372              echo "Test Failed"
+  373              exit 2
+  374            fi
+  375            OUTPUT=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
+  376            echo "Script output was: $OUTPUT"
+  377            if [ "$OUTPUT" == "PASS" ]; then
+  378              echo "Test Passed!"
+  379            else
+  380              echo "Test Failed"
+  381              exit 3
+  382            fi
+  383  EOF
+  384  git add .
+  385  git commit -m "V3"
+  386  git push -u origin test
+  387  git pull
+  388  git clone git@github.com:Mujtabazadawa/lab11-practice.git
+  389  ls
+  390  cd lab11-practice
+  391  pwd
+  392  cat > index.html << 'EOF'
+  393  <!DOCTYPE html>
+  394  <html>
+  395  <head><title>Lab 11</title></head>
+  396  <body>
+  397  <h1>Hello from CD lab</h1>
+  398  </body>
+  399  </html>
+  400  EOF
+  401  cat index.html
+  402  mkdir -p .github/workflows
+  403  cat > .github/workflows/cicd.yml << 'EOF'
+  404  name: cicd
+  405  on:
+  406    push:
+  407      branches: [ main ]
+  408      paths:
+  409        - '**.html'
+  410  permissions:
+  411    contents: read
+  412    pages: write
+  413    id-token: write
+  414  jobs:
+  415    ci-test:
+  416      runs-on: ubuntu-latest
+  417      steps:
+  418        - uses: actions/checkout@v4
+  419        - name: Check HTML
+  420          run: npx --yes htmlhint index.html
+  421    cd-deploy:
+  422      needs: ci-test
+  423      runs-on: ubuntu-latest
+  424      environment:
+  425        name: github-pages
+  426        url: ${{ steps.deployment.outputs.page_url }}
+  427      steps:
+  428        - uses: actions/checkout@v4
+  429        - uses: actions/configure-pages@v5
+  430        - uses: actions/upload-pages-artifact@v3
+  431          with:
+  432            path: '.'
+  433        - id: deployment
+  434          uses: actions/deploy-pages@v4
+  435  EOF
+  436  head -3 .github/workflows/cicd.yml
+  437  git add .
+  438  git commit -m "cicd v1"
+  439  git push -u origin main
+  440  cat > index.html << 'EOF'
+  441  <!DOCTYPE html>
+  442  <html>
+  443  <head><title>Lab 11</title></head>
+  444  <body>
+  445  <h1>Hello from CD lab</h1
+  446  </body>
+  447  </html>
+  448  EOF
+  449  cat index.html
+  450  git add .
+  451  git commit -m "cicd v2"
+  452  git push -u origin main
+  453  cat > index.html << 'EOF'
+  454  <!DOCTYPE html>
+  455  <html>
+  456  <head><title>Lab 11</title></head>
+  457  <body>
+  458  <h1>Hello from CD lab</h1>
+  459  </body>
+  460  </html>
+  461  EOF
+  462  git add .
+  463  git commit -m "cicd-v3"
+  464  git push -u origin main
+  465  cat > .github/workflows/bash-ci.yml << 'EOF'
+  466  name: bash-ci
+  467  on:
+  468    push:
+  469      branches: [ main ]
+  470      paths:
+  471        - '**.sh'
+  472  jobs:
+  473    shell-check:
+  474      runs-on: ubuntu-latest
+  475      steps:
+  476        - uses: actions/checkout@v4
+  477        - name: Shellcheck
+  478          run: shellcheck *.sh
+  479  EOF
+  480  head -3 .github/workflows/bash-ci.yml
+  481  git add .
+  482  git commit -m "add bash-ci"
+  483  git push
+  484  git clone git@github.com:Mujtabazadawa/lab9-test.git
+  485  ls
+  486  cd lab9-test
+  487  cat > validate-data.sh << 'EOF'
+#!/bin/bash
+if [ ${#1} -le 15 ] && [ ${#2} -le 10 ]; then
+    echo PASS
+else
+    echo FAIL
+fi
+EOF
+
+  488  chmod +x validate-data.sh
+  489  cat validate-data.sh
+  490  mkdir -p .github/workflows
+  491  cat > .github/workflows/basictests.yml << 'EOF'
+name: Test Bash Script
+on:
+  push:
+    branches:
+      - main
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Make script executable
+        run: chmod +x ./validate-data.sh
+      - name: Run and verify output
+        run: |
+          OUTPUT=$(bash validate-data.sh "pearse mccarthy" "0831122334")
+          echo "Script output was: $OUTPUT"
+          if [ "$OUTPUT" == "PASS" ]; then
+            echo "Test Passed!"
+          else
+            echo "Test Failed"
+            exit 1
+          fi
+          OUTPUT=$(bash validate-data.sh "pearse mccarthy" "08311223344")
+          echo "Script output was: $OUTPUT"
+          if [ "$OUTPUT" == "FAIL" ]; then
+            echo "Test Passed!"
+          else
+            echo "Test Failed"
+            exit 2
+          fi
+          OUTPUT=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
+          echo "Script output was: $OUTPUT"
+          if [ "$OUTPUT" == "FAIL" ]; then
+            echo "Test Passed!"
+          else
+            echo "Test Failed"
+            exit 3
+          fi
+EOF
+
+  492  cat .github/workflows/basictests.yml
+  493  git add .
+  494  git commit -m "yaml and sh"
+  495  git push -u origin main
+  496  git branch test
+  497  git switch test
+  498  git branch
+  499  cat > validate-data.sh <<'EOF'
+#!/bin/bash
+if [ ${#1} -le 20 ] && [ ${#2} -le 10 ]; then
+    echo PASS
+else
+    echo FAIL
+fi
+EOF
+
+  500  chmod +x validate-data.sh
+  501  git add .
+  502  git commit -m "test branch"
+  503  git push -u origin test
+  504  git switch main
+  505  git branch
+  506  cat > .github/workflows/basictests.yml <<'EOF'
+name: Test Bash Script
+on:
+  push:
+    branches:
+      - main
+      - test
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Make script executable
+        run: chmod +x ./validate-data.sh
+      - name: Run and verify output
+        run: |
+          OUTPUT=$(bash validate-data.sh "pearse mccarthy" "0831122334")
+          echo "Script output was: $OUTPUT"
+          if [ "$OUTPUT" == "PASS" ]; then
+            echo "Test Passed!"
+          else
+            echo "Test Failed"
+            exit 1
+          fi
+          OUTPUT=$(bash validate-data.sh "pearse mccarthy" "08311223344")
+          echo "Script output was: $OUTPUT"
+          if [ "$OUTPUT" == "FAIL" ]; then
+            echo "Test Passed!"
+          else
+            echo "Test Failed"
+            exit 2
+          fi
+          OUTPUT=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
+          echo "Script output was: $OUTPUT"
+          if [ "$OUTPUT" == "FAIL" ]; then
+            echo "Test Passed!"
+          else
+            echo "Test Failed"
+            exit 3
+          fi
+EOF
+
+  507  git add .
+  508  git commit -m "added test branch"
+  509  git push -u origin main
+  510  git branch
+  511  git switch test
+  512  git add .
+  513  git commit -m "testing test"
+  514  git push -u origin test
+  515*  
+  516  cat > validate-data.sh <<'EOF'
+#!/bin/bash
+if [ ${#1} -le 20 ] && [ ${#2} -le 10 ]; then
+    echo PASS
+else
+    echo FAIL
+fi
+EOF
+
+  517  git add .
+  518  git commit -m "v10"
+  519  git push -u origin test
+  520  cat > .github/workflows/basictests.yml <<'EOF'
+name: Test Bash Script
+on:
+  push:
+    branches:
+      - main
+      - test
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Make script executable
+        run: chmod +x ./validate-data.sh
+      - name: Run and verify output
+        run: |
+          OUTPUT=$(bash validate-data.sh "pearse mccarthy" "0831122334")
+          echo "Script output was: $OUTPUT"
+          if [ "$OUTPUT" == "PASS" ]; then
+            echo "Test Passed!"
+          else
+            echo "Test Failed"
+            exit 1
+          fi
+          OUTPUT=$(bash validate-data.sh "pearse mccarthy" "08311223344")
+          echo "Script output was: $OUTPUT"
+          if [ "$OUTPUT" == "FAIL" ]; then
+            echo "Test Passed!"
+          else
+            echo "Test Failed"
+            exit 2
+          fi
+          OUTPUT=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
+          echo "Script output was: $OUTPUT"
+          if [ "$OUTPUT" == "FAIL" ]; then
+            echo "Test Passed!"
+          else
+            echo "Test Failed"
+            exit 3
+          fi
+EOF
+
+  521  git add .
+  522  git commit -m "fix"
+  523  git push -u origin test
+  524  cat > .github/workflows/basictests.yml <<'EOF'
+name: Test Bash Script
+on:
+  push:
+    branches:
+      - main
+      - test
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Make script executable
+        run: chmod +x ./validate-data.sh
+      - name: Run and verify output
+        run: |
+          OUTPUT=$(bash validate-data.sh "pearse mccarthy" "0831122334")
+          echo "Script output was: $OUTPUT"
+          if [ "$OUTPUT" == "PASS" ]; then
+            echo "Test Passed!"
+          else
+            echo "Test Failed"
+            exit 1
+          fi
+          OUTPUT=$(bash validate-data.sh "pearse mccarthy" "08311223344")
+          echo "Script output was: $OUTPUT"
+          if [ "$OUTPUT" == "FAIL" ]; then
+            echo "Test Passed!"
+          else
+            echo "Test Failed"
+            exit 2
+          fi
+          OUTPUT=$(bash validate-data.sh "pearseT mccarthy" "0831122334")
+          echo "Script output was: $OUTPUT"
+          if [ "$OUTPUT" == "PASS" ]; then
+            echo "Test Passed!"
+          else
+            echo "Test Failed"
+            exit 3
+          fi
+EOF
+
+  525  git add .
+  526  git commit -m "fix2"
+  527  git push -u origin test
+  528  history > history.txt
